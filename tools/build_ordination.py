@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VER = "1"
+ASSET_VER = "2"
 API_BASE = "https://dmctochigi-ordination.ctdm-ibs.workers.dev"
 R2 = "https://pub-a71ab4f1880d46c9ba975e0786421c77.r2.dev/projects/6/images/"
 LOGO = R2 + "logo_tochigi_golden_6_1.png"
@@ -23,6 +23,22 @@ GALLERY = [
     "25670811-12_80_369_6_153.jpg", "25670811-12_80_412_6_154.jpg", "25670811-12_80_442_6_155.jpg",
     "25670811-12_80_447_6_156.jpg", "25670811-12_80_497_6_157.jpg", "25670811-12_80_590_6_158.jpg",
 ]
+YT_VIDEO = "oAu_sLnkdlQ"  # 国際短期出家の様子 (จากหน้า meisounomori.jp/shukke)
+CHANT_DIR = "/assets/ordination-chanting/"
+# เสียงคำขอบวช ๙ บท + PDF ย้ายมาจาก meisounomori.jp/shukkeaudio (29 พ.ย. 2569 ตามที่เจ้าอาวาสขอ) ชื่อบทตามต้นฉบับ
+CHANTS = [
+    ("カムワンターシーマー（本堂に対して礼拝する言葉）", "1.Paying_Homage_to_the_ordination_ground_and_chapel.mp3"),
+    ("カムコーバンパチャー（出家の請願）", "2.Requesting_the_going-forthpabbajja.mp3"),
+    ("ムーンガムマッターン", "3.Basic_objects_of_meditaton.mp3"),
+    ("カムコーサラナコム＋シーン", "4.Taking_refuge_and_ten_precepts.mp3"),
+    ("カムコーニッサイ", "5.Requesting_dependencenissaya.mp3"),
+    ("出家者に法衣などについて説明する言葉", "6.Scrutiny_of_the_bowl_and_robes.mp3"),
+    ("出家者の資格について問う", "7.Examination_outside_the_Sangha.mp3"),
+    ("僧侶になるための願い言葉", "8.Requesting_ordinationUpassampada.mp3"),
+    ("祝福のお経", "9.Blessing.mp3"),
+]
+CHANT_PDF = CHANT_DIR + "shukke-chanting.pdf"
+
 MAP = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12814.094280852285!2d139.8050610871582!3d36.589697300000005"
        "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601f6f320a4fffff%3A0xa08b77ba66d3da01"
        "!2z4Lin4Lix4LiU4Lie4Lij4Liw4LiY4Lij4Lij4Lih4LiB4Liy4Lii4LmC4LiX4LiK4Li04Lir4LiH4Li0!5e0!3m2!1sth!2sth!4v1775307311383!5m2!1sth!2sth")
@@ -72,7 +88,7 @@ T = {
         temple="วัดพระธรรมกายโทชิหงิ", home="หน้าแรก", visit="เยี่ยมชมวัด", about="เกี่ยวกับวัด", ordain="สมัครบวช",
         cta="สมัครออนไลน์", cta_hero="สมัครบวชออนไลน์", see_schedule="ดูกำหนดการ 5 รอบ", prefix="",
         stat1="รูป", stat1l="เป้าหมายพระภิกษุ", stat2="รอบ", stat2l="พิธีอุปสมบท", stat3="ภาษา", stat3l="ไทย · ญี่ปุ่น",
-        goal_kicker="เป้าหมายของโครงการ", goal_h="บวชบูชาธรรม 84 ปี",
+        goal_kicker="เป้าหมายของโครงการ", goal_h="บวชบูชาธรรม 84 ปี", chant_nav="",
         sch_kicker="กำหนดการ", sch_h="กำหนดการอบรมและวันอุปสมบท 5 รอบ",
         th_round="รอบ", th_training="ช่วงอบรม", th_ceremony="วันอุปสมบท / วันงาน", round_word="รอบที่",
         apply_round="สมัครรอบนี้", st_open="เปิดรับสมัคร", st_upcoming="เร็ว ๆ นี้", st_closed="ปิดรับสมัคร", st_done="เสร็จสิ้นแล้ว",
@@ -110,12 +126,13 @@ T = {
         other_lang="日本語", other_href="/ja/ordination", base="",
     ),
     "ja": dict(
-        html_lang="ja", title="タンマチャヨー師 84歳記念 出家得度プロジェクト — タンマガーイ寺院栃木別院",
-        desc="2027〜2028年、全5回。タンマガーイ寺院栃木別院の結界で行う出家得度（比丘）への参加申込。タイ人・日本人どなたでも申し込めます。",
+        html_lang="ja", title="国際短期出家（2027〜2028年・全5回）— タンマガーイ寺院栃木別院",
+        desc="お釈迦様の時代から受け継がれてきた出家得度式を受け、比丘として戒・瞑想・質素な生活を学ぶ短期出家。2027〜2028年に全5回、タンマガーイ寺院栃木別院で行います。オンラインで申し込めます。",
         temple="タンマガーイ寺院栃木別院", home="ホーム", visit="寺院のご案内", about="寺院について", ordain="出家得度の申込",
         cta="オンライン申込", cta_hero="オンラインで申し込む", see_schedule="全5回の日程を見る", prefix="",
         stat1="名", stat1l="比丘得度の目標", stat2="回", stat2l="得度式", stat3="言語", stat3l="タイ語・日本語",
-        goal_kicker="プロジェクトの目的", goal_h="84歳を祝う、法の供養としての出家",
+        goal_kicker="プロジェクトの由来", goal_h="タンマチャヨー師84歳記念「法の供養」としての出家",
+        chant_nav="得度式の唱え言葉",
         sch_kicker="日程", sch_h="研修期間と得度式（全5回）",
         th_round="回", th_training="研修期間", th_ceremony="得度式の日", round_word="第",
         apply_round="この回に申し込む", st_open="受付中", st_upcoming="近日受付", st_closed="受付終了", st_done="終了",
@@ -176,11 +193,164 @@ def pairs(text):
     return out
 
 
+def form_tail(t, lang, extra_s5=""):
+    """ส่วนท้ายของฟอร์มสมัคร (ข้อมูลส่วนตัว → ส่ง) ใช้ร่วมกันทุกหน้า"""
+    def opt(items):
+        return "".join(f'<option value="{e(v)}">{e(l)}</option>' for v, l in items)
+
+    edu_levels = "".join(f'<option value="{e(x)}">{e(x)}</option>' for x in t["edu_level"])
+    prefix_field = (f'<div class="sm:col-span-1"><label class="flbl" for="f-prefix">{e(t["f_prefix"])}</label><input id="f-prefix" name="prefix" class="finp" placeholder="{e(t["f_prefix_ph"])}" maxlength="40"></div>'
+                    if t["f_prefix"] else "")
+    name_span = "sm:col-span-3" if t["f_prefix"] else "sm:col-span-4"
+    return f'''      <fieldset class="fset"><legend class="fleg"><span>2</span>{e(t["s2"])}</legend>
+        <div class="grid sm:grid-cols-4 gap-4">
+          {prefix_field}
+          <div class="{name_span} fgroup" data-field="full_name"><label class="flbl req" for="f-name">{e(t["f_name"])}</label><input id="f-name" name="full_name" class="finp" autocomplete="name" maxlength="160" required><p class="ferr"></p></div>
+          <div class="sm:col-span-4"><label class="flbl" for="f-name-alt">{e(t["f_name_alt"])}</label><input id="f-name-alt" name="full_name_alt" class="finp" maxlength="160"></div>
+          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label><input id="f-birth" name="birth_date" type="date" class="finp" min="1930-01-01" max="2022-12-31" required><p class="ferr"></p></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-id">{e(t["f_id"])}</label><input id="f-id" name="id_number" class="finp" maxlength="40" autocomplete="off"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-nat">{e(t["f_nat"])}</label><input id="f-nat" name="nationality" class="finp" placeholder="{e(t["f_nat_ph"])}" maxlength="60"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-rel">{e(t["f_rel"])}</label><input id="f-rel" name="religion" class="finp" placeholder="{e(t["f_rel_ph"])}" maxlength="60"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-marital">{e(t["f_marital"])}</label><select id="f-marital" name="marital" class="finp"><option value="">{e(t["choose"])}</option>{opt(t["marital"])}</select></div>
+          <div><label class="flbl" for="f-h">{e(t["f_height"])}</label><input id="f-h" name="height" class="finp" inputmode="numeric" maxlength="10"></div>
+          <div><label class="flbl" for="f-w">{e(t["f_weight"])}</label><input id="f-w" name="weight" class="finp" inputmode="numeric" maxlength="10"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fset"><legend class="fleg"><span>3</span>{e(t["s3"])}</legend>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="fgroup" data-field="phone"><label class="flbl req" for="f-phone">{e(t["f_phone"])}</label><input id="f-phone" name="phone" type="tel" class="finp" autocomplete="tel" maxlength="40" required><p class="ferr"></p></div>
+          <div><label class="flbl" for="f-line">{e(t["f_line"])}</label><input id="f-line" name="line_id" class="finp" maxlength="80"></div>
+          <div class="sm:col-span-2 fgroup" data-field="email"><label class="flbl" for="f-email">{e(t["f_email"])}</label><input id="f-email" name="email" type="email" class="finp" autocomplete="email" maxlength="160"><p class="ferr"></p></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-addr">{e(t["f_addr"])}</label><textarea id="f-addr" name="address" rows="2" class="finp" maxlength="600" autocomplete="street-address"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fset"><legend class="fleg"><span>4</span>{e(t["s4"])}</legend>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="flbl" for="f-edu-s">{e(t["f_edu_status"])}</label><select id="f-edu-s" name="edu_status" class="finp"><option value="">{e(t["choose"])}</option>{opt(t["edu_status"])}</select></div>
+          <div><label class="flbl" for="f-edu-l">{e(t["f_edu_level"])}</label><select id="f-edu-l" name="edu_level" class="finp"><option value="">{e(t["choose"])}</option>{edu_levels}</select></div>
+          <div><label class="flbl" for="f-father">{e(t["f_father"])}</label><input id="f-father" name="father_name" class="finp" maxlength="120"></div>
+          <div><label class="flbl" for="f-mother">{e(t["f_mother"])}</label><input id="f-mother" name="mother_name" class="finp" maxlength="120"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-em">{e(t["f_em_name"])}</label><input id="f-em" name="emergency_name" class="finp" maxlength="120"></div>
+          <div><label class="flbl" for="f-em-r">{e(t["f_em_rel"])}</label><input id="f-em-r" name="emergency_relation" class="finp" placeholder="{e(t["f_em_rel_ph"])}" maxlength="60"></div>
+          <div><label class="flbl" for="f-em-p">{e(t["f_em_phone"])}</label><input id="f-em-p" name="emergency_phone" type="tel" class="finp" maxlength="40"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fset"><legend class="fleg"><span>5</span>{e(t["s5"])}</legend>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><div class="flbl">{e(t["f_before"])}</div>
+            <div class="flex gap-2"><label class="choice choice-sm"><input type="radio" name="ordained_before" value="no"><span><b>{e(t["no"])}</b></span></label><label class="choice choice-sm"><input type="radio" name="ordained_before" value="yes"><span><b>{e(t["yes"])}</b></span></label></div></div>
+          <div class="sm:col-span-2 hidden" id="before-detail"><label class="flbl" for="f-bd">{e(t["f_before_detail"])}</label><input id="f-bd" name="ordained_before_detail" class="finp" maxlength="300"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-health">{e(t["f_health"])}</label><textarea id="f-health" name="health" rows="2" class="finp" maxlength="600"></textarea></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-exp">{e(t["f_expect"])}</label><textarea id="f-exp" name="expectations" rows="3" class="finp" maxlength="1000"></textarea></div>
+          <div><label class="flbl" for="f-src">{e(t["f_source"])}</label><input id="f-src" name="source" class="finp" maxlength="200"></div>
+          <div><label class="flbl" for="f-iv">{e(t["f_interview"])}</label><input id="f-iv" name="interview_date" type="date" class="finp"></div>
+          <div class="sm:col-span-2"><label class="flbl" for="f-note">{e(t["f_note"])}</label><textarea id="f-note" name="note" rows="2" class="finp" maxlength="1000"></textarea></div>
+        </div>
+      </fieldset>
+
+      <div class="fgroup" data-field="consent">
+        <label class="consent"><input type="checkbox" name="consent" value="1"><span>{e(t["f_consent"])}</span></label>
+        <p class="ferr"></p>
+      </div>
+      <div id="form-alert" class="form-alert hidden" role="alert"></div>
+      <div class="round-picked round-picked-bottom hidden" aria-live="polite"></div>
+      <button type="submit" id="reg-submit" class="btn-accent w-full text-lg py-4 mt-4">{e(t["submit"])}</button>
+    </form>
+
+    <div id="reg-done" class="reg-card text-center hidden" tabindex="-1"></div>
+'''
+
+
+# ---------- หน้าญี่ปุ่น: เนื้อหาแนะนำการบวชระยะสั้น ----------
+# เจ้าอาวาสขอ (29 พ.ย. 2569): เนื้อหาหลักใช้บทแนะนำจากหน้า「国際短期出家 日本語コース」ของ meisounomori.jp/shukke
+# ให้คนญี่ปุ่นที่เพิ่งรู้จักการบวชเข้าใจก่อน · คำว่า "บวชบูชาธรรม" อธิบายในส่วนที่มาของโครงการ ไม่ใช้เป็นหัวเรื่องหลัก
+# hero ญี่ปุ่นจึงเป็นข้อความคงที่ (ไม่ผูกกับหน้าผู้ดูแล) · ส่วน intro / กำหนดการ / คุณสมบัติ ยังแก้ได้ที่หน้าผู้ดูแลเหมือนเดิม
+JA_ABOUT_P = [
+    "皆さんは仕事ばかりの人生に飽き飽きしていませんか。悩み事に苛まれる生活に嫌気がさしていませんか。それとも何にうんざりしているのかは分からないけど、人生が平坦で日々の生活に意味を見出せないでいるなんてことはありませんか。苦しい。けど、その苦しみの原因がわからない、どうやって解決すればいいのか分からない。",
+    "そんな時は、一度別の人生を僧侶としての生活を送ってみませんか。それはとても質素だがしあわせで平穏に満ちた生活です。",
+    "短期出家では、2500年以上も受け継がれてきたお釈迦様存命の時代と同じ出家得度式を受け、一定の期間を比丘（僧侶）として過ごします。お釈迦様の教えと中道瞑想を学び、タイ僧侶の質素だけどしあわせにあふれた生活を体験することが出来ます。",
+    "出家することで家族や親戚にも出家による功徳が贈られ、しあわせをもたらす手助けとなります。",
+    "日々をしあわせに暮らす方法を今探し求めているのなら、お釈迦様と同じ僧侶の生活を体験してみませんか。そこにはあなたの探し求めている答えがあるかもしれません。",
+]
+JA_PILLARS = [
+    ("🙏", "戒を守る", "得度式を受けると、比丘として戒律を守って生活します。言葉と行いを整えることで、心が自然と落ち着いていきます。"),
+    ("🧘", "瞑想を学ぶ", "毎日の読経と瞑想を通して、お釈迦様の時代から実践されてきた中道瞑想を学びます。初めての方にも僧侶が基本から指導します。"),
+    ("🍚", "質素に暮らす", "衣と鉢を持ち、午後は食事をとらず、持ち物の少ない簡素な生活を送ります。必要なものが少ないほど、心は軽くなります。"),
+]
+
+
+def ja_sections():
+    hero = f'''<p class="hero-kicker">2027〜2028年・全5回 ／ タンマガーイ寺院栃木別院</p>
+    <h1 class="hero-title">国際短期出家</h1>
+    <div class="w-24 h-0.5 bg-accent mx-auto my-6"></div>
+    <p class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">お釈迦様の時代から受け継がれてきた出家得度式を受け、<br class="hidden sm:inline">比丘として戒・瞑想・質素な生活を学びます</p>
+    <p class="text-accent-light font-semibold mt-4 max-w-2xl mx-auto">タンマチャヨー師 84歳記念プロジェクト</p>'''
+    paras = "".join(f'<p class="lead-p">{e(x)}</p>' for x in JA_ABOUT_P)
+    pillars = "".join(f'<div class="pillar"><div class="pillar-ic">{ic}</div><h3 class="font-serif font-bold text-xl text-dark mb-2">{e(h)}</h3><p class="text-dark/70 leading-relaxed">{e(d)}</p></div>' for ic, h, d in JA_PILLARS)
+    about = f'''<section id="about" class="py-16 md:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-center">
+      <div>
+        <p class="kicker">短期出家とは</p>
+        <h2 class="sec-title" style="font-size:clamp(1.55rem,2.9vw,2.25rem)">一度、お釈迦様の時代から続く<br>僧侶の生活を<br class="sm:hidden">体験してみませんか？</h2>
+        <div class="w-16 h-0.5 bg-accent mb-6"></div>
+        {paras}
+      </div>
+      <div class="grid gap-3">
+        <div class="photo-frame"><img src="{R2}{GALLERY[2]}" alt="得度式で合掌する出家者たち" loading="lazy"></div>
+        <div class="grid grid-cols-2 gap-3"><div class="photo-frame"><img src="{R2}{GALLERY[5]}" alt="" loading="lazy"></div><div class="photo-frame"><img src="{R2}{GALLERY[8]}" alt="" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mt-12">{pillars}</div>
+    <p class="text-center font-serif text-lg md:text-xl text-dark/80 leading-loose mt-12 max-w-3xl mx-auto">僧侶生活を通し、心の内にある平穏と幸福を見付けましょう。<br>正しい瞑想を学ぶことで心が平穏になり、あらゆる苦しみから解放されます。</p>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 bg-[#f5f0eb]">
+  <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-[.8fr_1.2fr] gap-8 items-center">
+    <div>
+      <p class="kicker">動画</p>
+      <h2 class="sec-title">国際短期出家の様子</h2>
+      <p class="text-dark/70 leading-relaxed mb-5">これまで栃木で行われた日本語での短期出家の様子です。</p>
+      <a href="https://www.youtube.com/watch?v={YT_VIDEO}" target="_blank" rel="noopener" class="round-apply">YouTubeで見る →</a>
+    </div>
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{YT_VIDEO}" title="国際短期出家の様子" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </div>
+</section>
+'''
+    origin = '''<p class="text-dark/75 text-lg leading-relaxed max-w-3xl mx-auto mb-4">タイでは、恩ある方の節目を祝い、その方が伝えてきた教え（法）に感謝をささげるために出家することを<span class="origin-term">บวชบูชาธรรม（ブワット・ブーチャー・タム）</span>、「法を供養するための出家」と呼びます。</p>'''
+    chant = '''<section class="py-12 bg-white">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="chant-card">
+      <div class="text-4xl">🎧</div>
+      <div class="flex-1 min-w-[240px]">
+        <h3>得度式の唱え言葉を練習しましょう</h3>
+        <p>得度式では、パーリ語の請願の言葉を唱えます。音声9本とPDF（ローマ字・カタカナ表記・日本語訳つき）を、式の前の練習にお使いください。</p>
+      </div>
+      <a href="/ja/ordination-chanting" class="btn-accent px-7 py-3">音声とPDFを開く →</a>
+    </div>
+  </div>
+</section>'''
+    return hero, about, origin, chant
+
+
 def build(lang):
     t = T[lang]
     L = 0 if lang == "th" else 1
     c = {k: v[L] for k, v in CONTENT.items()}
     b = t["base"]
+    if lang == "ja":
+        hero_text, ja_about, ja_origin, ja_chant = ja_sections()
+    else:
+        hero_text = f'''<p class="hero-kicker" data-c="hero_kicker">{e(c["hero_kicker"])}</p>
+    <h1 class="hero-title" data-c="hero_title">{e(c["hero_title"])}</h1>
+    <div class="w-24 h-0.5 bg-accent mx-auto my-6"></div>
+    <p class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" data-c="hero_subtitle">{e(c["hero_subtitle"])}</p>
+    <p class="text-accent-light font-semibold mt-4 max-w-2xl mx-auto" data-c="hero_quote">{e(c["hero_quote"])}</p>'''
+        ja_about = ja_origin = ja_chant = ""
 
     rounds_rows = "".join(
         f'''<div class="round-card">
@@ -253,6 +423,7 @@ def build(lang):
     <div class="hidden md:flex items-center gap-7">
       <a href="{b}index.html" class="nav-link">{e(t["home"])}</a>
       <a href="{b}about.html" class="nav-link">{e(t["visit"])}</a>
+      {f'<a href="/ja/ordination-chanting" class="nav-link">{e(t["chant_nav"])}</a>' if t["chant_nav"] else ""}
       <a href="{t["other_href"]}" class="lang-switch" hreflang="{"ja" if lang == "th" else "th"}">{e(t["other_lang"])}</a>
       <a href="#register" class="btn-accent text-sm px-6 py-2">{e(t["cta"])}</a>
     </div>
@@ -267,6 +438,7 @@ def build(lang):
     <a href="{b}index.html" class="block text-dark/70 py-2">{e(t["home"])}</a>
     <a href="{b}about.html" class="block text-dark/70 py-2">{e(t["about"])}</a>
     <a href="#schedule" class="block text-dark/70 py-2">{e(t["sch_kicker"])}</a>
+    {f'<a href="/ja/ordination-chanting" class="block text-dark/70 py-2">{e(t["chant_nav"])}</a>' if t["chant_nav"] else ""}
     <a href="#register" class="block btn-accent text-center px-6 py-2 mt-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">{e(t["cta"])}</a>
   </div>
 </nav>
@@ -275,11 +447,7 @@ def build(lang):
   <img src="{HERO}" alt="" class="hero-img">
   <div class="hero-overlay"></div>
   <div class="relative z-10 text-center px-5 max-w-4xl mx-auto">
-    <p class="hero-kicker" data-c="hero_kicker">{e(c["hero_kicker"])}</p>
-    <h1 class="hero-title" data-c="hero_title">{e(c["hero_title"])}</h1>
-    <div class="w-24 h-0.5 bg-accent mx-auto my-6"></div>
-    <p class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" data-c="hero_subtitle">{e(c["hero_subtitle"])}</p>
-    <p class="text-accent-light font-semibold mt-4 max-w-2xl mx-auto" data-c="hero_quote">{e(c["hero_quote"])}</p>
+    {hero_text}
     <div class="flex flex-col sm:flex-row gap-3 justify-center mt-10">
       <a href="#register" class="btn-accent text-lg px-10 py-4 shadow-2xl">{e(t["cta_hero"])}</a>
       <a href="#schedule" class="btn-ghost-light text-lg px-8 py-4">{e(t["see_schedule"])}</a>
@@ -287,11 +455,13 @@ def build(lang):
   </div>
 </header>
 
-<section class="py-16 md:py-20 bg-white">
+{ja_about}
+<section class="py-16 md:py-20 {"bg-stone-50" if lang == "ja" else "bg-white"}">
   <div class="max-w-5xl mx-auto px-5 text-center">
     <p class="kicker">{e(t["goal_kicker"])}</p>
     <h2 class="sec-title">{e(t["goal_h"])}</h2>
     <div class="w-16 h-0.5 bg-accent mx-auto mb-6"></div>
+    {ja_origin}
     <p class="text-dark/75 text-lg leading-relaxed max-w-3xl mx-auto" data-c="intro">{e(c["intro"])}</p>
     <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-10 max-w-3xl mx-auto">
       <div class="stat"><div class="stat-n">84<span>{e(t["stat1"])}</span></div><div class="stat-l">{e(t["stat1l"])}</div></div>
@@ -301,7 +471,7 @@ def build(lang):
   </div>
 </section>
 
-<section id="schedule" class="py-16 md:py-20 bg-stone-50">
+<section id="schedule" class="py-16 md:py-20 {"bg-white" if lang == "ja" else "bg-stone-50"}">
   <div class="max-w-5xl mx-auto px-5">
     <div class="text-center mb-10">
       <p class="kicker">{e(t["sch_kicker"])}</p>
@@ -329,6 +499,7 @@ def build(lang):
   </div>
 </section>
 
+{ja_chant}
 <section id="register" class="py-16 md:py-20 reg-section">
   <div class="max-w-3xl mx-auto px-4 sm:px-5">
     <div class="text-center mb-8">
@@ -340,6 +511,7 @@ def build(lang):
 
     <form id="reg-form" class="reg-card" novalidate>
       <p class="text-sm text-dark/60 mb-6">{e(t["reg_lead"])}</p>
+      <div class="round-picked hidden" aria-live="polite"></div>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset class="fset"><legend class="fleg"><span>1</span>{e(t["s1"])}</legend>
@@ -372,65 +544,7 @@ def build(lang):
         </div>
       </fieldset>
 
-      <fieldset class="fset"><legend class="fleg"><span>2</span>{e(t["s2"])}</legend>
-        <div class="grid sm:grid-cols-4 gap-4">
-          {prefix_field}
-          <div class="{name_span} fgroup" data-field="full_name"><label class="flbl req" for="f-name">{e(t["f_name"])}</label><input id="f-name" name="full_name" class="finp" autocomplete="name" maxlength="160" required><p class="ferr"></p></div>
-          <div class="sm:col-span-4"><label class="flbl" for="f-name-alt">{e(t["f_name_alt"])}</label><input id="f-name-alt" name="full_name_alt" class="finp" maxlength="160"></div>
-          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label><input id="f-birth" name="birth_date" type="date" class="finp" min="1930-01-01" max="2022-12-31" required><p class="ferr"></p></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-id">{e(t["f_id"])}</label><input id="f-id" name="id_number" class="finp" maxlength="40" autocomplete="off"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-nat">{e(t["f_nat"])}</label><input id="f-nat" name="nationality" class="finp" placeholder="{e(t["f_nat_ph"])}" maxlength="60"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-rel">{e(t["f_rel"])}</label><input id="f-rel" name="religion" class="finp" placeholder="{e(t["f_rel_ph"])}" maxlength="60"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-marital">{e(t["f_marital"])}</label><select id="f-marital" name="marital" class="finp"><option value="">{e(t["choose"])}</option>{opt(t["marital"])}</select></div>
-          <div><label class="flbl" for="f-h">{e(t["f_height"])}</label><input id="f-h" name="height" class="finp" inputmode="numeric" maxlength="10"></div>
-          <div><label class="flbl" for="f-w">{e(t["f_weight"])}</label><input id="f-w" name="weight" class="finp" inputmode="numeric" maxlength="10"></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="fset"><legend class="fleg"><span>3</span>{e(t["s3"])}</legend>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="fgroup" data-field="phone"><label class="flbl req" for="f-phone">{e(t["f_phone"])}</label><input id="f-phone" name="phone" type="tel" class="finp" autocomplete="tel" maxlength="40" required><p class="ferr"></p></div>
-          <div><label class="flbl" for="f-line">{e(t["f_line"])}</label><input id="f-line" name="line_id" class="finp" maxlength="80"></div>
-          <div class="sm:col-span-2 fgroup" data-field="email"><label class="flbl" for="f-email">{e(t["f_email"])}</label><input id="f-email" name="email" type="email" class="finp" autocomplete="email" maxlength="160"><p class="ferr"></p></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-addr">{e(t["f_addr"])}</label><textarea id="f-addr" name="address" rows="2" class="finp" maxlength="600" autocomplete="street-address"></textarea></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="fset"><legend class="fleg"><span>4</span>{e(t["s4"])}</legend>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div><label class="flbl" for="f-edu-s">{e(t["f_edu_status"])}</label><select id="f-edu-s" name="edu_status" class="finp"><option value="">{e(t["choose"])}</option>{opt(t["edu_status"])}</select></div>
-          <div><label class="flbl" for="f-edu-l">{e(t["f_edu_level"])}</label><select id="f-edu-l" name="edu_level" class="finp"><option value="">{e(t["choose"])}</option>{edu_levels}</select></div>
-          <div><label class="flbl" for="f-father">{e(t["f_father"])}</label><input id="f-father" name="father_name" class="finp" maxlength="120"></div>
-          <div><label class="flbl" for="f-mother">{e(t["f_mother"])}</label><input id="f-mother" name="mother_name" class="finp" maxlength="120"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-em">{e(t["f_em_name"])}</label><input id="f-em" name="emergency_name" class="finp" maxlength="120"></div>
-          <div><label class="flbl" for="f-em-r">{e(t["f_em_rel"])}</label><input id="f-em-r" name="emergency_relation" class="finp" placeholder="{e(t["f_em_rel_ph"])}" maxlength="60"></div>
-          <div><label class="flbl" for="f-em-p">{e(t["f_em_phone"])}</label><input id="f-em-p" name="emergency_phone" type="tel" class="finp" maxlength="40"></div>
-        </div>
-      </fieldset>
-
-      <fieldset class="fset"><legend class="fleg"><span>5</span>{e(t["s5"])}</legend>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2"><div class="flbl">{e(t["f_before"])}</div>
-            <div class="flex gap-2"><label class="choice choice-sm"><input type="radio" name="ordained_before" value="no"><span><b>{e(t["no"])}</b></span></label><label class="choice choice-sm"><input type="radio" name="ordained_before" value="yes"><span><b>{e(t["yes"])}</b></span></label></div></div>
-          <div class="sm:col-span-2 hidden" id="before-detail"><label class="flbl" for="f-bd">{e(t["f_before_detail"])}</label><input id="f-bd" name="ordained_before_detail" class="finp" maxlength="300"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-health">{e(t["f_health"])}</label><textarea id="f-health" name="health" rows="2" class="finp" maxlength="600"></textarea></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-exp">{e(t["f_expect"])}</label><textarea id="f-exp" name="expectations" rows="3" class="finp" maxlength="1000"></textarea></div>
-          <div><label class="flbl" for="f-src">{e(t["f_source"])}</label><input id="f-src" name="source" class="finp" maxlength="200"></div>
-          <div><label class="flbl" for="f-iv">{e(t["f_interview"])}</label><input id="f-iv" name="interview_date" type="date" class="finp"></div>
-          <div class="sm:col-span-2"><label class="flbl" for="f-note">{e(t["f_note"])}</label><textarea id="f-note" name="note" rows="2" class="finp" maxlength="1000"></textarea></div>
-        </div>
-      </fieldset>
-
-      <div class="fgroup" data-field="consent">
-        <label class="consent"><input type="checkbox" name="consent" value="1"><span>{e(t["f_consent"])}</span></label>
-        <p class="ferr"></p>
-      </div>
-      <div id="form-alert" class="form-alert hidden" role="alert"></div>
-      <button type="submit" id="reg-submit" class="btn-accent w-full text-lg py-4 mt-4">{e(t["submit"])}</button>
-    </form>
-
-    <div id="reg-done" class="reg-card text-center hidden" tabindex="-1"></div>
-  </div>
+{form_tail(t, lang)}  </div>
 </section>
 
 <section class="py-16 bg-white">
@@ -520,11 +634,268 @@ def build(lang):
 '''
 
 
+# ---------- หน้าเรียบ ๆ ภาษาญี่ปุ่น (เสียงคำขอบวช · MONK LIFE) ----------
+def ja_page(path, title, desc, body, og_image=HERO, program=None):
+    t = T["ja"]
+    prog = f' data-program="{program}" data-api="{API_BASE}"' if program else ""
+    script = f'<script src="/assets/ordination.js?v={ASSET_VER}"></script>' if program else ""
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="icon" type="image/png" href="{LOGO}">
+<link rel="apple-touch-icon" href="{LOGO}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmctochigi.org{path}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b2502">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ordination.css?v={ASSET_VER}">
+</head>
+<body class="bg-stone-50 lang-ja" data-lang="ja"{prog}>
+<div id="announcement" class="announcement hidden"><span data-c="announcement"></span></div>
+<nav class="site-nav">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <a href="../index.html" class="flex items-center gap-3 min-w-0">
+      <img src="{LOGO}" alt="" class="h-11 w-auto object-contain">
+      <div class="min-w-0">
+        <div class="text-dark font-serif text-base font-bold leading-tight truncate">タンマガーイ寺院栃木別院</div>
+        <div class="text-primary text-xs truncate">Wat Phra Dhammakaya Tochigi</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-7">
+      <a href="../index.html" class="nav-link">{e(t["home"])}</a>
+      <a href="/ja/ordination" class="nav-link">国際短期出家</a>
+      <a href="/ja/ordination-chanting" class="nav-link">{e(t["chant_nav"])}</a>
+      {'<a href="#register" class="btn-accent text-sm px-6 py-2">申し込む</a>' if program else ""}
+    </div>
+    <button type="button" class="md:hidden p-2 text-dark" aria-label="menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 px-6 py-4 space-y-1">
+    <a href="../index.html" class="block text-dark/70 py-2">{e(t["home"])}</a>
+    <a href="/ja/ordination" class="block text-dark/70 py-2">国際短期出家</a>
+    <a href="/ja/ordination-chanting" class="block text-dark/70 py-2">{e(t["chant_nav"])}</a>
+    {'<a href="#register" class="block btn-accent text-center px-6 py-2 mt-2" onclick="document.getElementById(&#39;mobile-menu&#39;).classList.add(&#39;hidden&#39;)">申し込む</a>' if program else ""}
+  </div>
+</nav>
+{body}
+<footer class="bg-dark text-white/80 pt-12 pb-8">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div><img src="{LOGO}" alt="" class="h-14 w-auto mb-3 opacity-90">
+        <p class="text-white font-bold text-lg">タンマガーイ寺院栃木別院</p>
+        <p class="text-white/60 text-sm">Wat Phra Dhammakaya Tochigi</p></div>
+      <div class="space-y-2 text-sm text-white/70"><p>📍 〒321-0345 栃木県宇都宮市大谷町 1068</p><p>📞 (+81) 28-652-8701</p><p>✉️ dimc.tochigi2004@gmail.com</p><p>📲 LINE ID: ppkaw075</p></div>
+    </div>
+    <div class="border-t border-white/10 pt-6 text-center text-white/40 text-xs">{e(t["ft_copy"])}</div>
+  </div>
+</footer>
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button type="button" class="lightbox-x" aria-label="close">×</button><img alt=""></div>
+{script}
+</body>
+</html>
+"""
+
+
+def build_chanting():
+    items = "".join(
+        f"""<li><span class="chant-no">{i}</span><h3>{e(title)}</h3>
+          <audio controls preload="none" src="{CHANT_DIR}{f}"></audio>
+          <a class="chant-dl" href="{CHANT_DIR}{f}" download>ダウンロード</a></li>"""
+        for i, (title, f) in enumerate(CHANTS, 1))
+    body = f"""<header class="hero" style="min-height:440px">
+  <img src="{R2}{GALLERY[3]}" alt="" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="relative z-10 text-center px-5 max-w-3xl mx-auto">
+    <p class="hero-kicker">国際短期出家 ／ 得度式の準備</p>
+    <h1 class="hero-title">出家得度式の唱え言葉</h1>
+    <div class="w-24 h-0.5 bg-accent mx-auto my-6"></div>
+    <p class="text-white/90 text-lg leading-relaxed">出家得度式の際、以下のお経を唱えます。<br>下記より音声とPDFをダウンロードして、暗記してください。</p>
+  </div>
+</header>
+<section class="py-14 md:py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-5">
+    <a class="pdf-card" href="{CHANT_PDF}" target="_blank" rel="noopener">
+      <span class="pdf-tag">PDF</span>
+      <span class="flex-1"><b class="font-serif text-lg text-dark block">出家請願の言葉（PDF）</b><small class="text-primary">ローマ字・カタカナ表記・日本語訳つき</small></span>
+      <span class="round-apply">開く →</span>
+    </a>
+    <ol class="chant-list">{items}</ol>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-10">
+      <a href="/ja/ordination#register" class="btn-accent px-8 py-3">短期出家に申し込む</a>
+      <a href="/ja/ordination" class="btn-ghost-dark px-8 py-3">← 国際短期出家のページへ</a>
+    </div>
+  </div>
+</section>"""
+    return ja_page("/ja/ordination-chanting", "出家得度式の唱え言葉（音声・PDF）— タンマガーイ寺院栃木別院",
+                   "国際短期出家の得度式で唱えるパーリ語の請願の言葉。音声9本とPDF（ローマ字・カタカナ・日本語訳）をダウンロードして練習できます。", body)
+
+
+# ---------- MONK LIFE THAILAND (ภาษาญี่ปุ่น) ----------
+# เจ้าอาวาสขอ (29 พ.ย. 2569): หลักสูตรบวช ๓๐ วันภาษาอังกฤษของ iMONASTERY เชียงใหม่ ผู้สนใจสมัครผ่านวัดโทชิงิก่อน
+# มาปฏิบัติที่วัด → สัมภาษณ์ → วัดประสานส่งเข้ารอบของ iMONASTERY · ข้อมูลหลักสูตรจาก monklifeproject.com (ดู 29 พ.ย. 2569)
+# รอบอยู่ในระบบสมัคร program=monklife (แก้/เพิ่มรอบปีถัดไปที่หน้าผู้ดูแล) · รายการนี้ใช้ตอน API ยังไม่ตอบ
+MONKLIFE_URL = "https://monklifeproject.com/monk-life-thailand-2/"
+ML_ROUNDS = [
+    (26, "2027年3月7日〜4月5日"), (27, "2027年5月8日〜6月6日"), (28, "2027年7月1日〜30日"),
+    (29, "2027年9月1日〜30日"), (30, "2027年11月1日〜30日"),
+]
+ML_STEPS = [
+    ("栃木別院のフォームから申し込む", "このページのフォームからお申し込みください。iMONASTERYのページは、プログラムの内容を知るためにご覧ください。"),
+    ("栃木別院で事前に修行する", "出発前に当院の修行に参加し、私たちと知り合い、瞑想と戒の基本を学びます。"),
+    ("面談と準備の確認", "当院の僧侶が面談を行い、準備が整ったと判断した方を、iMONASTERYの開催回へご紹介します。"),
+    ("帰国後も栃木で", "タイから戻ったあとも、栃木で私たちと一緒に修行を続けることができます。"),
+]
+ML_INCLUDED = ["テントでの宿泊・共同の浴室", "毎日の朝食と昼食・午後の飲み物", "法衣・鉢など僧侶の生活に必要なもの", "得度式と修了証", "プログラム中の現地移動"]
+
+
+def build_monklife():
+    t = T["ja"]
+    rounds = "".join(f"""<div class="round-card">
+          <div class="round-no"><span class="text-xs">#</span>{n}</div>
+          <div class="flex-1 min-w-0"><div class="font-serif font-bold text-lg text-dark">MONK LIFE THAILAND #{n}</div>
+            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 mt-2 text-sm">
+              <div><span class="text-primary">研修期間</span><div class="font-semibold text-dark">{e(d)}</div></div>
+              <div><span class="text-primary">場所</span><div class="font-semibold text-dark">iMONASTERY チェンマイ・30日間</div></div></div></div>
+          <div class="round-side"><span class="badge badge-open">受付中</span><a href="#register" class="round-apply">この回に申し込む →</a></div>
+        </div>""" for n, d in ML_ROUNDS)
+    steps = "".join(f'<div class="step-card"><div class="proc-no">{i}</div><h3 class="font-serif font-bold text-lg text-dark mb-2">{e(h)}</h3><p class="text-dark/70 leading-relaxed text-sm">{e(d)}</p></div>' for i, (h, d) in enumerate(ML_STEPS, 1))
+    incl = "".join(f'<li class="flex gap-2"><span class="text-accent mt-0.5">◆</span><span>{e(x)}</span></li>' for x in ML_INCLUDED)
+    body = f"""<header class="hero">
+  <img src="{R2}{GALLERY[10]}" alt="" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="relative z-10 text-center px-5 max-w-4xl mx-auto">
+    <p class="hero-kicker">タイ・チェンマイ iMONASTERY ／ 英語で行う30日間</p>
+    <h1 class="hero-title">MONK LIFE THAILAND</h1>
+    <div class="w-24 h-0.5 bg-accent mx-auto my-6"></div>
+    <p class="text-white/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">30日間の出家・瞑想プログラム。<br>栃木別院で準備を整えてから、チェンマイの森の僧院へ。</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-10">
+      <a href="#register" class="btn-accent text-lg px-10 py-4 shadow-2xl">栃木別院から申し込む</a>
+      <a href="#schedule" class="btn-ghost-light text-lg px-8 py-4">日程を見る</a>
+    </div>
+  </div>
+</header>
+
+<section class="py-14 md:py-16 bg-white">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="schedule-note mt-0 mb-10">このプログラムは、iMONASTERY（Monk Life Project）が<b>英語</b>で行う国際コースです。当院からご紹介する方は、iMONASTERYが開催する回に参加します。チェンマイでの日本語コースは、準備が整いしだい改めて募集します。</div>
+    <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-start">
+      <div>
+        <p class="kicker">プログラムについて</p>
+        <h2 class="sec-title">森の僧院で、30日間<br>比丘として暮らす</h2>
+        <div class="w-16 h-0.5 bg-accent mb-6"></div>
+        <p class="lead-p">MONK LIFE THAILANDは、チェンマイ県メーテーン郡の山中にある伝統的な森の僧院「iMONASTERY」で行う、30日間の出家（比丘得度）と瞑想の集中プログラムです。英語を話す経験豊かな僧侶が指導します。</p>
+        <p class="lead-p">朝4時30分に起き、法話・瞑想・質疑応答の時間が毎日あります。仏教や瞑想の経験は問いません。</p>
+        <a href="{MONKLIFE_URL}" target="_blank" rel="noopener" class="round-apply inline-block mt-5">iMONASTERY のプログラム紹介（英語）→</a>
+      </div>
+      <div class="info-card">
+        <h3 class="info-h">💰 参加費（主催者の案内による）</h3>
+        <ul class="space-y-2 text-dark/75 text-sm mb-5">
+          <li class="flex gap-2"><span class="text-accent mt-0.5">◆</span><span>寄付金 30,000バーツ（一式込み）</span></li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">◆</span><span>受け入れ通知を受け取ってから10営業日以内、かつ開始の30日前までに納めた場合は 25,000バーツ</span></li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">◆</span><span>航空券・ビザ費用・個人的な出費は含まれません。寄付金は返金されません</span></li>
+        </ul>
+        <h3 class="info-h">🎒 費用に含まれるもの</h3>
+        <ul class="space-y-2 text-dark/75 text-sm">{incl}</ul>
+        <p class="text-xs text-primary mt-4">金額や条件は変わることがあります。最新の情報は主催者のページでご確認ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-20 bg-stone-50">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center mb-10">
+      <p class="kicker">申込から出発まで</p>
+      <h2 class="sec-title">まず栃木別院で、準備を整えます</h2>
+      <div class="w-16 h-0.5 bg-accent mx-auto mb-5"></div>
+      <p class="text-dark/70 max-w-3xl mx-auto leading-relaxed">これまでの短期出家では、瞑想を身につけ、僧侶の生活を理解する時間が十分にとれなかった参加者もいました。そこで、出発前に当院で基礎を学んでいただくことにしました。</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{steps}</div>
+  </div>
+</section>
+
+<section id="schedule" class="py-16 md:py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="text-center mb-10">
+      <p class="kicker">日程</p>
+      <h2 class="sec-title">2027年の開催日程</h2>
+      <div class="w-16 h-0.5 bg-accent mx-auto"></div>
+    </div>
+    <div id="rounds" class="space-y-4">{rounds}</div>
+    <p class="schedule-note">日程は主催者（iMONASTERY）の発表によるものです。翌年以降の日程は、発表されしだい追加します。面談と事前の修行の時間をとるため、早めにお申し込みください。</p>
+  </div>
+</section>
+
+<section id="register" class="py-16 md:py-20 reg-section">
+  <div class="max-w-3xl mx-auto px-4 sm:px-5">
+    <div class="text-center mb-8">
+      <p class="kicker">申込フォーム</p>
+      <h2 class="sec-title">栃木別院から申し込む</h2>
+      <div class="w-16 h-0.5 bg-accent mx-auto mb-4"></div>
+      <p class="text-dark/70">お申し込みのあと、当院の担当者から面談と事前の修行についてご連絡します。</p>
+    </div>
+    <form id="reg-form" class="reg-card" novalidate>
+      <p class="text-sm text-dark/60 mb-6">＊印は必須項目です。</p>
+      <div class="round-picked hidden" aria-live="polite"></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="ord_type" value="bhikkhu">
+      <input type="hidden" name="training_lang" value="en">
+      <fieldset class="fset"><legend class="fleg"><span>1</span>参加を希望する回</legend>
+        <div class="fgroup" data-field="round_id">
+          <div class="flbl req">参加を希望する回</div>
+          <div id="round-options" class="grid sm:grid-cols-2 gap-2"></div>
+          <p class="ferr"></p>
+        </div>
+        <div class="fgroup" data-field="english_level">
+          <label class="flbl" for="f-en">英語でのコミュニケーション</label>
+          <select id="f-en" name="english_level" class="finp"><option value="">— 選択 —</option><option value="fluent">日常会話以上</option><option value="basic">簡単な会話ならできる</option><option value="little">ほとんどできない</option></select>
+        </div>
+        <div class="fgroup" data-field="temple_id">
+          <label class="flbl" for="f-temple">ふだん通っている寺院（任意）</label>
+          <select id="f-temple" name="temple_id" class="finp"><option value="">— 寺院を選択 —</option></select>
+          <input id="f-temple-other" name="temple_other" class="finp mt-2 hidden" placeholder="{e(t["f_temple_other_ph"])}" maxlength="200">
+          <p class="ferr"></p>
+        </div>
+      </fieldset>
+{form_tail(t, "ja")}  </div>
+</section>
+
+<section class="py-16 bg-white">
+  <div class="max-w-3xl mx-auto px-5 text-center">
+    <p class="kicker">お問い合わせ</p>
+    <h2 class="sec-title">ご不明な点はお気軽に</h2>
+    <div class="w-16 h-0.5 bg-accent mx-auto mb-6"></div>
+    <div class="grid sm:grid-cols-3 gap-3 text-sm">
+      <div class="ct-card"><p class="font-bold text-dark mb-1">LINE ID</p><p class="text-primary">ppkaw075</p></div>
+      <a class="ct-card" href="tel:+81286528701"><p class="font-bold text-dark mb-1">電話</p><p class="text-primary">(+81) 28-652-8701</p></a>
+      <a class="ct-card" href="mailto:dimc.tochigi2004@gmail.com"><p class="font-bold text-dark mb-1">メール</p><p class="text-primary break-all">dimc.tochigi2004@gmail.com</p></a>
+    </div>
+  </div>
+</section>"""
+    return ja_page("/ja/monklife", "MONK LIFE THAILAND 30日間の出家プログラム — タンマガーイ寺院栃木別院",
+                   "タイ・チェンマイの森の僧院 iMONASTERY で英語で行う30日間の出家・瞑想プログラム。栃木別院で申し込み、事前の修行と面談を経て参加します。",
+                   body, og_image=R2 + GALLERY[10], program="monklife")
+
+
 def main():
     (ROOT / "ordination.html").write_text(build("th"), encoding="utf-8")
     (ROOT / "ja").mkdir(exist_ok=True)
     (ROOT / "ja" / "ordination.html").write_text(build("ja"), encoding="utf-8")
-    print("wrote ordination.html, ja/ordination.html")
+    (ROOT / "ja" / "ordination-chanting.html").write_text(build_chanting(), encoding="utf-8")
+    (ROOT / "ja" / "monklife.html").write_text(build_monklife(), encoding="utf-8")
+    print("wrote ordination.html, ja/ordination.html, ja/ordination-chanting.html, ja/monklife.html")
 
 
 if __name__ == "__main__":

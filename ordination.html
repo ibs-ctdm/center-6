@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/ordination.css?v=1">
+<link rel="stylesheet" href="/assets/ordination.css?v=2">
 </head>
 <body class="bg-stone-50 lang-th" data-lang="th" data-api="https://dmctochigi-ordination.ctdm-ibs.workers.dev">
 
@@ -38,6 +38,7 @@
     <div class="hidden md:flex items-center gap-7">
       <a href="index.html" class="nav-link">หน้าแรก</a>
       <a href="about.html" class="nav-link">เยี่ยมชมวัด</a>
+      
       <a href="/ja/ordination" class="lang-switch" hreflang="ja">日本語</a>
       <a href="#register" class="btn-accent text-sm px-6 py-2">สมัครออนไลน์</a>
     </div>
@@ -52,6 +53,7 @@
     <a href="index.html" class="block text-dark/70 py-2">หน้าแรก</a>
     <a href="about.html" class="block text-dark/70 py-2">เกี่ยวกับวัด</a>
     <a href="#schedule" class="block text-dark/70 py-2">กำหนดการ</a>
+    
     <a href="#register" class="block btn-accent text-center px-6 py-2 mt-2" onclick="document.getElementById('mobile-menu').classList.add('hidden')">สมัครออนไลน์</a>
   </div>
 </nav>
@@ -73,11 +75,13 @@
   </div>
 </header>
 
+
 <section class="py-16 md:py-20 bg-white">
   <div class="max-w-5xl mx-auto px-5 text-center">
     <p class="kicker">เป้าหมายของโครงการ</p>
     <h2 class="sec-title">บวชบูชาธรรม 84 ปี</h2>
     <div class="w-16 h-0.5 bg-accent mx-auto mb-6"></div>
+    
     <p class="text-dark/75 text-lg leading-relaxed max-w-3xl mx-auto" data-c="intro">อุปสมบทพระภิกษุสะสม 84 รูป เพื่อบูชาธรรมในวาระอายุวัฒนมงคล 84 ปี หลวงพ่อธัมมชโย เปิดรับทั้งชาวไทยและชาวญี่ปุ่น โดยเน้นชักชวนชาวญี่ปุ่นผ่านเครือข่ายวัดและศูนย์สาขาในประเทศญี่ปุ่น</p>
     <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-10 max-w-3xl mx-auto">
       <div class="stat"><div class="stat-n">84<span>รูป</span></div><div class="stat-l">เป้าหมายพระภิกษุ</div></div>
@@ -170,6 +174,7 @@
   </div>
 </section>
 
+
 <section id="register" class="py-16 md:py-20 reg-section">
   <div class="max-w-3xl mx-auto px-4 sm:px-5">
     <div class="text-center mb-8">
@@ -181,6 +186,7 @@
 
     <form id="reg-form" class="reg-card" novalidate>
       <p class="text-sm text-dark/60 mb-6">กรอกข้อมูลให้ครบ ทีมงานของวัดต้นสังกัดจะติดต่อกลับเพื่อสัมภาษณ์และตรวจเอกสาร · ช่องที่มี * ต้องกรอก</p>
+      <div class="round-picked hidden" aria-live="polite"></div>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset class="fset"><legend class="fleg"><span>1</span>เลือกรอบและวัดต้นสังกัด</legend>
@@ -267,6 +273,7 @@
         <p class="ferr"></p>
       </div>
       <div id="form-alert" class="form-alert hidden" role="alert"></div>
+      <div class="round-picked round-picked-bottom hidden" aria-live="polite"></div>
       <button type="submit" id="reg-submit" class="btn-accent w-full text-lg py-4 mt-4">ส่งใบสมัคร</button>
     </form>
 
@@ -355,6 +362,6 @@
 </footer>
 
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button type="button" class="lightbox-x" aria-label="close">×</button><img alt=""></div>
-<script src="/assets/ordination.js?v=1"></script>
+<script src="/assets/ordination.js?v=2"></script>
 </body>
 </html>

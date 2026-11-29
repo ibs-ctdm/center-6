@@ -1,9 +1,11 @@
-// หน้าโครงการบวชบูชาธรรม 84 ปี — โหลดกำหนดการ/ข้อความล่าสุดจากระบบผู้ดูแล และส่งใบสมัครเข้าทะเบียนกลาง
+// หน้าโครงการบวช (84 ปี · MONK LIFE) — โหลดกำหนดการ/ข้อความล่าสุดจากระบบผู้ดูแล และส่งใบสมัครเข้าทะเบียนกลาง
+// body[data-program]: ord84 (ค่าตั้งต้น) | monklife
 (function () {
   'use strict';
   var body = document.body;
   var LANG = body.getAttribute('data-lang') === 'ja' ? 'ja' : 'th';
   var API = (new URLSearchParams(location.search).get('api') || body.getAttribute('data-api')).replace(/\/$/, '');
+  var PROGRAM = body.getAttribute('data-program') === 'monklife' ? 'monklife' : 'ord84';
 
   var I18N = {
     th: {
@@ -22,6 +24,7 @@
       noOpen: 'ขณะนี้ยังไม่มีรอบที่เปิดรับสมัคร กรุณาติดตามประกาศ หรือติดต่อ LINE ID: ppkaw075',
       doneTitle: 'ได้รับใบสมัครแล้ว ขออนุโมทนาบุญ',
       doneBody: function (name, round) { return 'คุณ' + name + ' สมัคร' + round + ' เรียบร้อยแล้ว ทีมงานจะติดต่อกลับทางโทรศัพท์หรือ LINE เพื่อนัดสัมภาษณ์และตรวจเอกสาร'; },
+      picked: 'กำลังสมัคร', pickNone: 'ยังไม่ได้เลือกรอบ — กรุณาเลือกรอบด้านล่าง',
       doneRef: 'รหัสใบสมัครของท่าน (โปรดจดไว้)', doneAgain: 'สมัครให้อีกท่านหนึ่ง', copied: '✓ คัดลอกแล้ว',
     },
     ja: {
@@ -40,9 +43,15 @@
       noOpen: '現在受付中の回はありません。お知らせをお待ちいただくか、LINE ID: ppkaw075 までお問い合わせください',
       doneTitle: 'お申し込みを受け付けました',
       doneBody: function (name, round) { return name + ' 様の' + round + 'へのお申し込みを受け付けました。面談と書類確認のため、担当者から電話またはLINEでご連絡いたします。'; },
+      picked: '申込中の回', pickNone: 'まだ回を選んでいません。下から参加する回を選んでください',
       doneRef: '受付番号（お控えください）', doneAgain: '別の方を申し込む', copied: '✓ コピーしました',
     },
   }[LANG];
+  if (PROGRAM === 'monklife') { // MONK LIFE: เลขรุ่นแบบ #26 · ช่อง ceremony ของรอบเก็บ "สถานที่"
+    I18N.roundWord = function (n) { return '#' + n; };
+    I18N.roundNo = function (n) { return '<span class="text-xs">#</span>' + n; };
+    I18N.ceremony = LANG === 'ja' ? '場所' : 'สถานที่';
+  }
 
   var state = { rounds: [], temples: [], loaded: false };
   var form = document.getElementById('reg-form');
@@ -87,6 +96,7 @@
 
   // ---------- กำหนดการ ----------
   function roundLabel(r) { return r['label_' + LANG]; }
+  function roundTitle(r) { return PROGRAM === 'monklife' ? roundLabel(r) : I18N.roundWord(r.no) + ' · ' + roundLabel(r); }
   function renderRounds() {
     var box = document.getElementById('rounds');
     box.innerHTML = state.rounds.map(function (r) {
@@ -117,7 +127,7 @@
     box.innerHTML = state.rounds.filter(function (r) { return r.status !== 'done'; }).map(function (r) {
       var dis = r.status !== 'open';
       return '<label class="choice"><input type="radio" name="round_id" value="' + r.id + '"' + (dis ? ' disabled' : '') + '>' +
-        '<span><b>' + esc(I18N.roundWord(r.no)) + ' · ' + esc(roundLabel(r)) + '</b><small>' + esc(I18N.ceremony) + ': ' + esc(r['ceremony_' + LANG]) +
+        '<span><b>' + esc(roundTitle(r)) + '</b><small>' + esc(I18N.training) + ': ' + esc(r['training_' + LANG]) + '<br>' + esc(I18N.ceremony) + ': ' + esc(r['ceremony_' + LANG]) +
         (dis ? ' · ' + esc(I18N.st[r.status]) : '') + '</small></span></label>';
     }).join('');
   }
@@ -133,7 +143,7 @@
   }
 
   function load() {
-    fetch(API + '/api/public/config', { mode: 'cors' })
+    fetch(API + '/api/public/config' + (PROGRAM === 'ord84' ? '' : '?program=' + PROGRAM), { mode: 'cors' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         state.rounds = d.rounds || [];
@@ -144,6 +154,7 @@
         renderRoundOptions();
         renderTemples();
         preselectFromHash();
+        updatePicked();
       })
       .catch(function () {
         showAlert(I18N.loadErr);
@@ -155,10 +166,30 @@
   function selectRound(id) {
     var input = form.querySelector('input[name="round_id"][value="' + id + '"]');
     if (input && !input.disabled) { input.checked = true; clearErr('round_id'); }
+    updatePicked();
   }
+  // ลิงก์จากที่อื่นเลือกรอบได้: #register?round=<id> หรือ #register?no=<เลขรอบ> (เช่น /ja/monklife#register?no=26)
   function preselectFromHash() {
     var m = /round=(\d+)/.exec(location.hash);
+    var n = /no=(\d+)/.exec(location.hash);
     if (m) selectRound(m[1]);
+    else if (n) {
+      var r = state.rounds.filter(function (x) { return String(x.no) === n[1]; })[0];
+      if (r) selectRound(r.id);
+    }
+    if (/^#register./.test(location.hash)) document.getElementById('register').scrollIntoView();
+  }
+  // แถบบอกให้เห็นชัดว่ากำลังสมัครรอบไหน (บนสุดของฟอร์ม และเหนือปุ่มส่ง)
+  function updatePicked() {
+    var input = form.querySelector('input[name="round_id"]:checked');
+    var r = input && state.rounds.filter(function (x) { return String(x.id) === input.value; })[0];
+    document.querySelectorAll('.round-picked').forEach(function (el) {
+      el.classList.remove('hidden');
+      el.classList.toggle('is-empty', !r);
+      el.innerHTML = r
+        ? '<span class="round-picked-k">' + esc(I18N.picked) + '</span><b>' + esc(roundTitle(r)) + '</b><small>' + esc(I18N.training) + ' ' + esc(r['training_' + LANG]) + ' · ' + esc(I18N.ceremony) + ' ' + esc(r['ceremony_' + LANG]) + '</small>'
+        : '<span class="round-picked-k">' + esc(I18N.picked) + '</span><b>' + esc(I18N.pickNone) + '</b>';
+    });
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('[data-round]');
@@ -173,6 +204,7 @@
   });
   form.addEventListener('change', function (ev) {
     if (ev.target.name === 'ordained_before') document.getElementById('before-detail').classList.toggle('hidden', ev.target.value !== 'yes');
+    if (ev.target.name === 'round_id') updatePicked();
     if (ev.target.name) clearErr(ev.target.name === 'temple_other' ? 'temple_id' : ev.target.name);
   });
   form.addEventListener('input', function (ev) { if (ev.target.name) clearErr(ev.target.name === 'temple_other' ? 'temple_id' : ev.target.name); });
@@ -207,7 +239,8 @@
   function validate(d) {
     var errs = {};
     if (!d.round_id) errs.round_id = I18N.chooseRound;
-    if (!d.temple_id || (d.temple_id === 'other' && !d.temple_other)) errs.temple_id = I18N.chooseTemple;
+    // MONK LIFE: วัดที่ไปประจำไม่บังคับ (แต่ถ้าเลือก "อื่น ๆ" ต้องระบุชื่อ)
+    if ((PROGRAM !== 'monklife' && !d.temple_id) || (d.temple_id === 'other' && !d.temple_other)) errs.temple_id = I18N.chooseTemple;
     if (!d.full_name) errs.full_name = I18N.required;
     if (!d.birth_date) errs.birth_date = I18N.required;
     if (!d.phone) errs.phone = I18N.required;
@@ -256,7 +289,7 @@
     var box = document.getElementById('reg-done');
     box.innerHTML = '<div class="done-ic">✓</div>' +
       '<h3 class="font-serif text-2xl font-bold text-dark mb-3">' + esc(I18N.doneTitle) + '</h3>' +
-      '<p class="text-dark/75 max-w-lg mx-auto leading-relaxed">' + esc(I18N.doneBody(d.full_name, round ? I18N.roundWord(round.no) + ' (' + roundLabel(round) + ')' : '')) + '</p>' +
+      '<p class="text-dark/75 max-w-lg mx-auto leading-relaxed">' + esc(I18N.doneBody(d.full_name, round ? (PROGRAM === 'monklife' ? roundLabel(round) : I18N.roundWord(round.no) + ' (' + roundLabel(round) + ')') : '')) + '</p>' +
       '<p class="text-sm text-primary mt-6">' + esc(I18N.doneRef) + '</p><div class="done-ref">' + esc(ref) + '</div>' +
       '<div><button type="button" id="reg-again" class="btn-accent px-8 py-3">' + esc(I18N.doneAgain) + '</button></div>';
     form.classList.add('hidden');
@@ -268,6 +301,7 @@
       form.querySelectorAll('.has-err').forEach(function (g) { g.classList.remove('has-err'); });
       document.getElementById('f-temple-other').classList.add('hidden');
       document.getElementById('before-detail').classList.add('hidden');
+      updatePicked();
       box.classList.add('hidden');
       form.classList.remove('hidden');
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
