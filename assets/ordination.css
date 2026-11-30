@@ -161,3 +161,15 @@ a.ct-card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.08); }
 .btn-ghost-dark { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #d9c7a8; color: var(--dark); font-weight: 700; border-radius: 999px; transition: all .2s; }
 .btn-ghost-dark:hover { background: #fffaf0; border-color: var(--accent); }
 .schedule-note.mt-0 { margin-top: 0; }
+
+/* ตัวเลือกวันที่ (assets/k-datepicker.*) — สีทองเข้มของเว็บ · ปี ค.ศ. ทุกหน้า */
+.k-dp, .k-dp-panel {
+  --kdp-accent: #9a6b0a; --kdp-accent-dark: #7d5608; --kdp-accent-soft: rgba(218,165,32,.2);
+  --kdp-ink: var(--dark); --kdp-ink-2: rgba(75,37,2,.75); --kdp-muted: #a89580;
+  --kdp-line: #f1e8da; --kdp-border: #ddd2c3; --kdp-border-hover: #d9bf80;
+  --kdp-hover: #f6efe6; --kdp-col-bg: #fbf8f4; --kdp-outside: #cdbfae; --kdp-disabled: #e6ddd1;
+  --kdp-radius: .75rem; --kdp-height: 2.95rem; --kdp-z: 70;
+}
+.k-dp-panel { font-family: 'Sarabun', sans-serif; }
+.k-dp-panel[lang="ja"] { font-family: 'Noto Sans JP', 'Sarabun', sans-serif; }
+.has-err .k-dp-btn { border-color: #e5948b; }

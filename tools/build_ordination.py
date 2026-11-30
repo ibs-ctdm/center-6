@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VER = "2"
+ASSET_VER = "3"
 API_BASE = "https://dmctochigi-ordination.ctdm-ibs.workers.dev"
 R2 = "https://pub-a71ab4f1880d46c9ba975e0786421c77.r2.dev/projects/6/images/"
 LOGO = R2 + "logo_tochigi_golden_6_1.png"
@@ -207,7 +207,7 @@ def form_tail(t, lang, extra_s5=""):
           {prefix_field}
           <div class="{name_span} fgroup" data-field="full_name"><label class="flbl req" for="f-name">{e(t["f_name"])}</label><input id="f-name" name="full_name" class="finp" autocomplete="name" maxlength="160" required><p class="ferr"></p></div>
           <div class="sm:col-span-4"><label class="flbl" for="f-name-alt">{e(t["f_name_alt"])}</label><input id="f-name-alt" name="full_name_alt" class="finp" maxlength="160"></div>
-          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label><input id="f-birth" name="birth_date" type="date" class="finp" min="1930-01-01" max="2022-12-31" required><p class="ferr"></p></div>
+          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label><div class="k-dp" data-mode="date" data-era="ce" data-min="1930-01-01" data-max="2022-12-31" data-view="years" data-label="{e(t["f_birth"])}"><input id="f-birth" name="birth_date" type="text" class="k-dp-input" required tabindex="-1" aria-hidden="true" autocomplete="off"><span class="k-dp-slot"></span></div><p class="ferr"></p></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-id">{e(t["f_id"])}</label><input id="f-id" name="id_number" class="finp" maxlength="40" autocomplete="off"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-nat">{e(t["f_nat"])}</label><input id="f-nat" name="nationality" class="finp" placeholder="{e(t["f_nat_ph"])}" maxlength="60"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-rel">{e(t["f_rel"])}</label><input id="f-rel" name="religion" class="finp" placeholder="{e(t["f_rel_ph"])}" maxlength="60"></div>
@@ -246,7 +246,7 @@ def form_tail(t, lang, extra_s5=""):
           <div class="sm:col-span-2"><label class="flbl" for="f-health">{e(t["f_health"])}</label><textarea id="f-health" name="health" rows="2" class="finp" maxlength="600"></textarea></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-exp">{e(t["f_expect"])}</label><textarea id="f-exp" name="expectations" rows="3" class="finp" maxlength="1000"></textarea></div>
           <div><label class="flbl" for="f-src">{e(t["f_source"])}</label><input id="f-src" name="source" class="finp" maxlength="200"></div>
-          <div><label class="flbl" for="f-iv">{e(t["f_interview"])}</label><input id="f-iv" name="interview_date" type="date" class="finp"></div>
+          <div><label class="flbl" for="f-iv">{e(t["f_interview"])}</label><div class="k-dp" data-mode="date" data-era="ce" data-label="{e(t["f_interview"])}"><input id="f-iv" name="interview_date" type="text" class="k-dp-input" tabindex="-1" aria-hidden="true" autocomplete="off"><span class="k-dp-slot"></span></div></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-note">{e(t["f_note"])}</label><textarea id="f-note" name="note" rows="2" class="finp" maxlength="1000"></textarea></div>
         </div>
       </fieldset>
@@ -405,6 +405,7 @@ def build(lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/k-datepicker.css?v={ASSET_VER}">
 <link rel="stylesheet" href="/assets/ordination.css?v={ASSET_VER}">
 </head>
 <body class="bg-stone-50 lang-{lang}" data-lang="{lang}" data-api="{API_BASE}">
@@ -628,6 +629,7 @@ def build(lang):
 </footer>
 
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button type="button" class="lightbox-x" aria-label="close">×</button><img alt=""></div>
+<script src="/assets/k-datepicker.js?v={ASSET_VER}"></script>
 <script src="/assets/ordination.js?v={ASSET_VER}"></script>
 </body>
 </html>
@@ -638,7 +640,7 @@ def build(lang):
 def ja_page(path, title, desc, body, og_image=HERO, program=None):
     t = T["ja"]
     prog = f' data-program="{program}" data-api="{API_BASE}"' if program else ""
-    script = f'<script src="/assets/ordination.js?v={ASSET_VER}"></script>' if program else ""
+    script = f'<script src="/assets/k-datepicker.js?v={ASSET_VER}"></script>\n<script src="/assets/ordination.js?v={ASSET_VER}"></script>' if program else ""
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -659,6 +661,7 @@ def ja_page(path, title, desc, body, og_image=HERO, program=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/k-datepicker.css?v={ASSET_VER}">
 <link rel="stylesheet" href="/assets/ordination.css?v={ASSET_VER}">
 </head>
 <body class="bg-stone-50 lang-ja" data-lang="ja"{prog}>

@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/ordination.css?v=2">
+<link rel="stylesheet" href="/assets/k-datepicker.css?v=3">
+<link rel="stylesheet" href="/assets/ordination.css?v=3">
 </head>
 <body class="bg-stone-50 lang-ja" data-lang="ja" data-program="monklife" data-api="https://dmctochigi-ordination.ctdm-ibs.workers.dev">
 <div id="announcement" class="announcement hidden"><span data-c="announcement"></span></div>
@@ -185,7 +186,7 @@
           
           <div class="sm:col-span-4 fgroup" data-field="full_name"><label class="flbl req" for="f-name">氏名</label><input id="f-name" name="full_name" class="finp" autocomplete="name" maxlength="160" required><p class="ferr"></p></div>
           <div class="sm:col-span-4"><label class="flbl" for="f-name-alt">フリガナ</label><input id="f-name-alt" name="full_name_alt" class="finp" maxlength="160"></div>
-          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">生年月日（西暦）</label><input id="f-birth" name="birth_date" type="date" class="finp" min="1930-01-01" max="2022-12-31" required><p class="ferr"></p></div>
+          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">生年月日（西暦）</label><div class="k-dp" data-mode="date" data-era="ce" data-min="1930-01-01" data-max="2022-12-31" data-view="years" data-label="生年月日（西暦）"><input id="f-birth" name="birth_date" type="text" class="k-dp-input" required tabindex="-1" aria-hidden="true" autocomplete="off"><span class="k-dp-slot"></span></div><p class="ferr"></p></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-id">パスポート番号または在留カード番号</label><input id="f-id" name="id_number" class="finp" maxlength="40" autocomplete="off"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-nat">国籍</label><input id="f-nat" name="nationality" class="finp" placeholder="日本" maxlength="60"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-rel">宗教</label><input id="f-rel" name="religion" class="finp" placeholder="仏教" maxlength="60"></div>
@@ -224,7 +225,7 @@
           <div class="sm:col-span-2"><label class="flbl" for="f-health">持病・常用薬（ある場合）</label><textarea id="f-health" name="health" rows="2" class="finp" maxlength="600"></textarea></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-exp">今回の出家で得たいこと</label><textarea id="f-exp" name="expectations" rows="3" class="finp" maxlength="1000"></textarea></div>
           <div><label class="flbl" for="f-src">このプロジェクトを知ったきっかけ</label><input id="f-src" name="source" class="finp" maxlength="200"></div>
-          <div><label class="flbl" for="f-iv">面談のご都合のよい日</label><input id="f-iv" name="interview_date" type="date" class="finp"></div>
+          <div><label class="flbl" for="f-iv">面談のご都合のよい日</label><div class="k-dp" data-mode="date" data-era="ce" data-label="面談のご都合のよい日"><input id="f-iv" name="interview_date" type="text" class="k-dp-input" tabindex="-1" aria-hidden="true" autocomplete="off"><span class="k-dp-slot"></span></div></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-note">担当者への連絡事項</label><textarea id="f-note" name="note" rows="2" class="finp" maxlength="1000"></textarea></div>
         </div>
       </fieldset>
@@ -266,6 +267,7 @@
   </div>
 </footer>
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button type="button" class="lightbox-x" aria-label="close">×</button><img alt=""></div>
-<script src="/assets/ordination.js?v=2"></script>
+<script src="/assets/k-datepicker.js?v=3"></script>
+<script src="/assets/ordination.js?v=3"></script>
 </body>
 </html>
