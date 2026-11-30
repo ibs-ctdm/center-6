@@ -209,6 +209,27 @@
   });
   form.addEventListener('input', function (ev) { if (ev.target.name) clearErr(ev.target.name === 'temple_other' ? 'temple_id' : ev.target.name); });
 
+  // ---------- วันเกิด: 3 ช่อง (วัน/เดือน/ปี) → hidden birth_date = YYYY-MM-DD ----------
+  function syncBirth(box) {
+    var get = function (p) { return box.querySelector('[data-part="' + p + '"]'); };
+    var y = get('year').value, m = get('month').value, dSel = get('day');
+    // วันตามเดือน/ปีอธิกสุรทิน (ยังไม่เลือกปี = ถือว่าอาจเป็นปีอธิกสุรทิน → ก.พ. 29 วัน)
+    var max = m ? new Date(Number(y || 2000), Number(m), 0).getDate() : 31;
+    Array.prototype.forEach.call(dSel.options, function (o) {
+      var off = o.value && Number(o.value) > max;
+      o.disabled = off; o.hidden = off;
+    });
+    if (dSel.value && Number(dSel.value) > max) dSel.value = '';
+    box.querySelector('.bdate-value').value = y && m && dSel.value ? y + '-' + m + '-' + dSel.value : '';
+  }
+  form.querySelectorAll('.bdate').forEach(function (box) {
+    box.addEventListener('change', function () { syncBirth(box); clearErr('birth_date'); });
+  });
+  // form.reset() ไม่ล้าง hidden input → ล้างเองหลัง reset
+  form.addEventListener('reset', function () {
+    setTimeout(function () { form.querySelectorAll('.bdate').forEach(syncBirth); }, 0);
+  });
+
   function group(name) { return form.querySelector('[data-field="' + name + '"]'); }
   function setErr(name, msg) {
     var g = group(name);

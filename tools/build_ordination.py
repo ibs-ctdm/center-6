@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VER = "3"
+ASSET_VER = "4"
 API_BASE = "https://dmctochigi-ordination.ctdm-ibs.workers.dev"
 R2 = "https://pub-a71ab4f1880d46c9ba975e0786421c77.r2.dev/projects/6/images/"
 LOGO = R2 + "logo_tochigi_golden_6_1.png"
@@ -193,6 +193,36 @@ def pairs(text):
     return out
 
 
+BIRTH_MIN_YEAR, BIRTH_MAX_YEAR = 1930, 2022  # ช่วงเดิมของช่องวันเกิด (1930-01-01 – 2022-12-31)
+TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+             "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+
+
+def birth_selects(lang):
+    """วันเกิด = ตัวเลือก 3 ช่อง (หลวงพี่ 30 พ.ย. 2569: ปฏิทินย้อนหาปีเกิดยาก)
+    ไทย วัน/เดือน/ปี · ญี่ปุ่น 年/月/日 · ปี ค.ศ. · ส่งค่า YYYY-MM-DD ทาง hidden input ชื่อ birth_date เหมือนเดิม
+    (ordination.js ประกอบค่า + ตัดวันที่ไม่มีจริงตามเดือน/ปีอธิกสุรทิน)"""
+    th = lang == "th"
+    days = "".join(f'<option value="{d:02d}">{d}</option>' for d in range(1, 32))
+    months = "".join(f'<option value="{m:02d}">{TH_MONTHS[m - 1] if th else f"{m}月"}</option>' for m in range(1, 13))
+    years = "".join(f'<option value="{y}">{y}</option>' for y in range(BIRTH_MAX_YEAR, BIRTH_MIN_YEAR - 1, -1))
+    sel = lambda part, ph, opts, label: (f'<select class="finp" data-part="{part}" autocomplete="bday-{part}" aria-label="{e(label)}">'
+                                         f'<option value="">{e(ph)}</option>{opts}</select>')
+    if th:
+        d = sel("day", "วัน", days, "วันที่เกิด")
+        m = sel("month", "เดือน", months, "เดือนเกิด")
+        y = sel("year", "ปี (ค.ศ.)", years, "ปีเกิด (ค.ศ.)")
+        parts = [d, m, y]
+    else:
+        y = sel("year", "年", years, "生まれた年（西暦）")
+        m = sel("month", "月", months, "生まれた月")
+        d = sel("day", "日", days, "生まれた日")
+        parts = [y, m, d]
+    parts[0] = parts[0].replace("<select ", '<select id="f-birth" ', 1)
+    return (f'<div class="bdate bdate-{lang}">{"".join(parts)}'
+            '<input type="hidden" name="birth_date" class="bdate-value"></div>')
+
+
 def form_tail(t, lang, extra_s5=""):
     """ส่วนท้ายของฟอร์มสมัคร (ข้อมูลส่วนตัว → ส่ง) ใช้ร่วมกันทุกหน้า"""
     def opt(items):
@@ -207,7 +237,7 @@ def form_tail(t, lang, extra_s5=""):
           {prefix_field}
           <div class="{name_span} fgroup" data-field="full_name"><label class="flbl req" for="f-name">{e(t["f_name"])}</label><input id="f-name" name="full_name" class="finp" autocomplete="name" maxlength="160" required><p class="ferr"></p></div>
           <div class="sm:col-span-4"><label class="flbl" for="f-name-alt">{e(t["f_name_alt"])}</label><input id="f-name-alt" name="full_name_alt" class="finp" maxlength="160"></div>
-          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label><div class="k-dp" data-mode="date" data-era="ce" data-min="1930-01-01" data-max="2022-12-31" data-view="years" data-label="{e(t["f_birth"])}"><input id="f-birth" name="birth_date" type="text" class="k-dp-input" required tabindex="-1" aria-hidden="true" autocomplete="off"><span class="k-dp-slot"></span></div><p class="ferr"></p></div>
+          <div class="sm:col-span-2 fgroup" data-field="birth_date"><label class="flbl req" for="f-birth">{e(t["f_birth"])}</label>{birth_selects(lang)}<p class="ferr"></p></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-id">{e(t["f_id"])}</label><input id="f-id" name="id_number" class="finp" maxlength="40" autocomplete="off"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-nat">{e(t["f_nat"])}</label><input id="f-nat" name="nationality" class="finp" placeholder="{e(t["f_nat_ph"])}" maxlength="60"></div>
           <div class="sm:col-span-2"><label class="flbl" for="f-rel">{e(t["f_rel"])}</label><input id="f-rel" name="religion" class="finp" placeholder="{e(t["f_rel_ph"])}" maxlength="60"></div>
