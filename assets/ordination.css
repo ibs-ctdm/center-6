@@ -173,3 +173,8 @@ a.ct-card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.08); }
 .k-dp-panel { font-family: 'Sarabun', sans-serif; }
 .k-dp-panel[lang="ja"] { font-family: 'Noto Sans JP', 'Sarabun', sans-serif; }
 .has-err .k-dp-btn { border-color: #e5948b; }
+/* วันเกิด: 3 ช่อง วัน/เดือน/ปี (ไทย) · 年/月/日 (ญี่ปุ่น) */
+.bdate { display: grid; gap: .5rem; }
+.bdate-th { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1.2fr); }
+.bdate-ja { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+.bdate select.finp { padding-left: .7rem; padding-right: 1.8rem; background-position: right .65rem center; min-width: 0; text-overflow: ellipsis; }
